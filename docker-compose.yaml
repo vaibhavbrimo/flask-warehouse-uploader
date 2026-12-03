@@ -14,13 +14,16 @@ x-flask-common:
     FLASK_APP: app.py
     PYTHONUNBUFFERED: "1"
     UPLOAD_FOLDER: "/app/uploads"
-    # Airflow API Configuration
+    WAREHOUSE_DATA_DIR: "/app/uploads"
     AIRFLOW_API_URL: ${AIRFLOW_API_URL:-http://localhost:8080/api/v1/dags/etl_gokwik_csv_to_bronze/dagRuns}
+    AIRFLOW_GOKWIK_API_URL: ${AIRFLOW_GOKWIK_API_URL:-http://localhost:8080/api/v1/dags/etl_gokwik_csv_to_bronze/dagRuns}
+    AIRFLOW_FLIPKART_API_URL: ${AIRFLOW_FLIPKART_API_URL:-http://localhost:8080/api/v1/dags/etl_flipkart_csv_to_bronze/dagRuns}
     AIRFLOW_USERNAME: ${AIRFLOW_USERNAME:-airflow}
     AIRFLOW_PASSWORD: ${AIRFLOW_PASSWORD:-airflow}
   volumes:
-    # MAGIC: Mount Airflow's data folder using an environment variable from .env
-    - ${SHARED_VOLUME_PATH:-/tmp/gokwik_reports}:/app/uploads
+    - ${SHARED_VOLUME_PATH:-../px_warehouse/px_warehouse/dags/data}:/app/uploads
+    - ./templates:/app/templates
+    - ./app.py:/app/app.py
   restart: unless-stopped
 
 services:
