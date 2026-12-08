@@ -38,7 +38,7 @@
 
         <div class="mb-6">
             <label class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">Select Ingestion Channel</label>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 p-1.5 bg-slate-200/80 rounded-2xl">
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 p-1.5 bg-slate-200/80 rounded-2xl">
 
                 <button type="button" id="tab-gokwik" onclick="switchSource('gokwik')" 
                     class="tab-btn flex items-center justify-center space-x-2 py-3 px-4 rounded-xl font-semibold text-xs sm:text-sm transition-all duration-200 shadow-sm bg-white text-indigo-700">
@@ -55,6 +55,14 @@
                     </svg>
                     <span>Flipkart</span>
                 </button>
+
+                <button type="button" id="tab-shopify" onclick="switchSource('shopify')" 
+                    class="tab-btn flex items-center justify-center space-x-2 py-3 px-4 rounded-xl font-semibold text-xs sm:text-sm transition-all duration-200 text-slate-600 hover:text-slate-900 hover:bg-white/60">
+                    <svg class="w-4 h-4 sm:w-5 sm:h-5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+                    </svg>
+                    <span>Shopify</span>
+                </button>
             </div>
         </div>
 
@@ -67,10 +75,10 @@
             <p id="section-desc" class="text-sm text-slate-500 mt-1">Upload order reports to warehouse storage for reconciliation and pipeline processing.</p>
         </div>
 
-        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-8">
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-8">
             
-            <div id="drop-zone" class="border-2 border-dashed border-slate-300 hover:border-indigo-500 bg-slate-50/50 hover:bg-indigo-50/30 rounded-2xl p-10 text-center cursor-pointer transition">
-                <input type="file" id="file-input" accept=".csv, .xlsx, .xls" multiple class="hidden">
+            <div id="drop-zone" class="border-2 border-dashed border-slate-300 hover:border-indigo-500 bg-slate-50/50 hover:bg-indigo-50/30 rounded-2xl p-8 sm:p-10 text-center cursor-pointer transition">
+                <input type="file" id="file-input" accept=".csv, .xlsx, .xls, .xlsb" multiple class="hidden">
                 <div id="drop-zone-icon" class="w-14 h-14 mx-auto mb-3 rounded-2xl bg-white border border-slate-200 shadow-sm flex items-center justify-center text-indigo-600 transition">
                     <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
@@ -80,27 +88,27 @@
                 <p id="file-format-hint" class="text-xs text-slate-400 mt-1">Supports CSV and Excel (.xlsx) exports up to 500MB</p>
             </div>
 
-            <div id="file-preview-card" class="hidden mt-6 p-4 rounded-xl bg-slate-50 border border-slate-200">
-                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                    <div class="flex items-center space-x-3">
+            <div id="file-preview-card" class="hidden mt-6 p-4 rounded-xl bg-slate-50 border border-slate-200 overflow-hidden">
+                <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+                    <div class="flex items-center gap-3 min-w-0 flex-1">
                         <div class="w-10 h-10 rounded-lg bg-indigo-50 text-indigo-600 flex items-center justify-center border border-indigo-100 flex-shrink-0" id="preview-icon">
                             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
                             </svg>
                         </div>
-                        <div class="truncate">
-                            <p id="file-name" class="text-sm font-semibold text-slate-800 truncate max-w-xs sm:max-w-md">report.csv</p>
-                            <div class="flex items-center space-x-2 text-xs text-slate-500 mt-0.5">
-                                <span id="file-size">1.2 MB</span>
-                                <span>&bull;</span>
+                        <div class="min-w-0 flex-1">
+                            <p id="file-name" class="text-sm font-semibold text-slate-800 truncate">report.csv</p>
+                            <div class="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-slate-500 mt-0.5">
+                                <span id="file-size" class="whitespace-nowrap">1.2 MB</span>
+                                <span aria-hidden="true">&bull;</span>
                                 <span id="file-target-label" class="font-medium text-indigo-600">Target: Gokwik Warehouse</span>
                             </div>
                         </div>
                     </div>
-                    <div class="flex items-center space-x-2 flex-shrink-0">
-                        <button id="cancel-btn" class="px-3 py-1.5 text-xs text-slate-600 hover:text-rose-600 font-medium">Remove</button>
-                        <button id="upload-btn" class="px-5 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs font-semibold shadow-md flex items-center transition">
-                            <svg class="w-3.5 h-3.5 mr-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <div class="flex items-center justify-end gap-2 flex-shrink-0">
+                        <button type="button" id="cancel-btn" class="px-3 py-2 text-xs text-slate-600 hover:text-rose-600 font-medium whitespace-nowrap rounded-lg hover:bg-slate-200/60 transition disabled:opacity-50 disabled:cursor-not-allowed">Remove</button>
+                        <button type="button" id="upload-btn" class="px-4 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs font-semibold shadow-sm flex items-center justify-center whitespace-nowrap transition disabled:opacity-60 disabled:cursor-not-allowed">
+                            <svg id="upload-btn-icon" class="w-3.5 h-3.5 mr-1.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
                             </svg>
                             <span id="upload-btn-text">Upload to Warehouse</span>
@@ -109,12 +117,12 @@
                 </div>
 
                 <div id="progress-wrapper" class="hidden mt-4 pt-4 border-t border-slate-200">
-                    <div class="flex justify-between text-xs text-slate-500 mb-1">
-                        <span id="progress-text">Uploading to warehouse storage...</span>
-                        <span id="progress-val">40%</span>
+                    <div class="flex items-center justify-between gap-2 text-xs text-slate-500 mb-1.5">
+                        <span id="progress-text" class="truncate">Uploading to warehouse storage...</span>
+                        <span id="progress-val" class="font-semibold text-slate-700 tabular-nums flex-shrink-0">0%</span>
                     </div>
                     <div class="w-full h-2 bg-slate-200 rounded-full overflow-hidden">
-                        <div id="progress-bar" class="h-full bg-indigo-600 rounded-full transition-all duration-300" style="width: 40%"></div>
+                        <div id="progress-bar" class="h-full bg-indigo-600 rounded-full transition-all duration-300" style="width: 0%"></div>
                     </div>
                 </div>
             </div>
@@ -126,10 +134,13 @@
     </main>
 
     <footer class="py-6 text-center text-xs text-slate-400 border-t border-slate-200 mt-auto">
-        OrderRecon Hub &bull; Multi-Channel Warehouse Ingestion Portal (Gokwik &amp; Flipkart Warehouse)
+        OrderRecon Hub &bull; Multi-Channel Warehouse Ingestion Portal (Gokwik, Flipkart &amp; Shopify)
     </footer>
 
     <script>
+        const UPLOAD_ICON_PATH = '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />';
+        const SPINNER_ICON_MARKUP = '<circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"></path>';
+
         const SOURCE_META = {
             gokwik: {
                 name: 'Gokwik',
@@ -140,11 +151,13 @@
                 btnText: 'Upload to Gokwik Warehouse',
                 dropText: 'Drop Gokwik CSV / Excel file here, or ',
                 hintText: 'Supports CSV and Excel (.xlsx) exports up to 500MB',
-                accentColor: 'indigo',
+                tabActiveClasses: 'shadow-sm bg-white text-indigo-700',
                 btnBg: 'bg-indigo-600 hover:bg-indigo-700',
+                barBg: 'bg-indigo-600',
                 textAccent: 'text-indigo-600',
-                borderAccent: 'hover:border-indigo-500',
-                bgAccent: 'hover:bg-indigo-50/30'
+                dropZoneHover: 'hover:border-indigo-500 hover:bg-indigo-50/30',
+                dragActive: ['border-indigo-500', 'bg-indigo-50/40'],
+                previewIconClasses: 'bg-indigo-50 text-indigo-600 border-indigo-100'
             },
             flipkart: {
                 name: 'Flipkart Warehouse',
@@ -155,13 +168,37 @@
                 btnText: 'Upload to Flipkart Warehouse',
                 dropText: 'Drop Flipkart Warehouse Excel (.xlsx) or CSV here, or ',
                 hintText: 'Supports Flipkart Monthly Sales & Warehouse reports (CSV & XLSX up to 500MB)',
-                accentColor: 'blue',
+                tabActiveClasses: 'shadow-sm bg-white text-blue-700',
                 btnBg: 'bg-blue-600 hover:bg-blue-700',
+                barBg: 'bg-blue-600',
                 textAccent: 'text-blue-600',
-                borderAccent: 'hover:border-blue-500',
-                bgAccent: 'hover:bg-blue-50/30'
+                dropZoneHover: 'hover:border-blue-500 hover:bg-blue-50/30',
+                dragActive: ['border-blue-500', 'bg-blue-50/40'],
+                previewIconClasses: 'bg-blue-50 text-blue-600 border-blue-100'
+            },
+            shopify: {
+                name: 'Shopify Sales Master',
+                title: 'Upload Shopify Sales Master Report',
+                desc: 'Upload multi-sheet Shopify Sales Master (.xlsb / .xlsx) reports for warehouse bronze & silver ingestion.',
+                badge: 'Shopify Sales Channel',
+                badgeClasses: 'bg-emerald-50 text-emerald-700 border-emerald-200',
+                btnText: 'Upload to Shopify Warehouse',
+                dropText: 'Drop Shopify Sales Master (.xlsb / .xlsx) here, or ',
+                hintText: 'Supports Shopify Multi-Sheet Sales Master (.xlsb & .xlsx up to 500MB)',
+                tabActiveClasses: 'shadow-sm bg-white text-emerald-700',
+                btnBg: 'bg-emerald-600 hover:bg-emerald-700',
+                barBg: 'bg-emerald-600',
+                textAccent: 'text-emerald-600',
+                dropZoneHover: 'hover:border-emerald-500 hover:bg-emerald-50/30',
+                dragActive: ['border-emerald-500', 'bg-emerald-50/40'],
+                previewIconClasses: 'bg-emerald-50 text-emerald-600 border-emerald-100'
             }
         };
+
+        const BASE_TAB_CLASS = 'tab-btn flex items-center justify-center space-x-2 py-3 px-4 rounded-xl font-semibold text-xs sm:text-sm transition-all duration-200 disabled:opacity-60 disabled:cursor-not-allowed';
+        const INACTIVE_TAB_CLASS = `${BASE_TAB_CLASS} text-slate-600 hover:text-slate-900 hover:bg-white/60`;
+        const BASE_DROP_ZONE_CLASS = 'border-2 border-dashed border-slate-300 bg-slate-50/50 rounded-2xl p-8 sm:p-10 text-center cursor-pointer transition';
+        const BASE_UPLOAD_BTN_CLASS = 'px-4 py-2.5 text-white rounded-xl text-xs font-semibold shadow-sm flex items-center justify-center whitespace-nowrap transition disabled:opacity-60 disabled:cursor-not-allowed';
 
         let currentSource = '{{ initial_source }}' || 'gokwik';
         if (!SOURCE_META[currentSource]) currentSource = 'gokwik';
@@ -169,11 +206,13 @@
         const dropZone = document.getElementById('drop-zone');
         const fileInput = document.getElementById('file-input');
         const filePreviewCard = document.getElementById('file-preview-card');
+        const previewIcon = document.getElementById('preview-icon');
         const fileName = document.getElementById('file-name');
         const fileSize = document.getElementById('file-size');
         const fileTargetLabel = document.getElementById('file-target-label');
         const cancelBtn = document.getElementById('cancel-btn');
         const uploadBtn = document.getElementById('upload-btn');
+        const uploadBtnIcon = document.getElementById('upload-btn-icon');
         const uploadBtnText = document.getElementById('upload-btn-text');
         const progressWrapper = document.getElementById('progress-wrapper');
         const progressBar = document.getElementById('progress-bar');
@@ -185,16 +224,24 @@
         const sectionDesc = document.getElementById('section-desc');
         const channelBadge = document.getElementById('channel-badge');
         const dropText = document.getElementById('drop-text');
-        const browseLink = document.getElementById('browse-link');
+        const fileFormatHint = document.getElementById('file-format-hint');
         const dropZoneIcon = document.getElementById('drop-zone-icon');
 
-        const tabGokwik = document.getElementById('tab-gokwik');
-        const tabFlipkart = document.getElementById('tab-flipkart');
+        const tabs = {
+            gokwik: document.getElementById('tab-gokwik'),
+            flipkart: document.getElementById('tab-flipkart'),
+            shopify: document.getElementById('tab-shopify')
+        };
 
         let selectedFiles = [];
+        let isUploading = false;
 
-        function switchSource(source) {
-            if (!SOURCE_META[source]) return;
+        function clearDragHighlight() {
+            dropZone.classList.remove('border-indigo-500', 'bg-indigo-50/40', 'border-blue-500', 'bg-blue-50/40', 'border-emerald-500', 'bg-emerald-50/40');
+        }
+
+        function switchSource(source, pushHistory = true) {
+            if (!SOURCE_META[source] || isUploading) return;
             currentSource = source;
 
             selectedFiles = [];
@@ -211,61 +258,70 @@
             channelBadge.className = `px-2.5 py-1 text-xs font-semibold rounded-lg border ${meta.badgeClasses}`;
             uploadBtnText.textContent = meta.btnText;
             fileTargetLabel.textContent = `Target: ${meta.name}`;
+            fileTargetLabel.className = `font-medium ${meta.textAccent}`;
 
-            dropText.innerHTML = `${meta.dropText}<span id="browse-link" class="${meta.textAccent} underline">browse</span>`;
+            dropText.innerHTML = `${meta.dropText}<span class="${meta.textAccent} underline">browse</span>`;
             if (meta.hintText) {
-                document.getElementById('file-format-hint').textContent = meta.hintText;
+                fileFormatHint.textContent = meta.hintText;
             }
 
-            const inactiveTabClass = 'tab-btn flex items-center justify-center space-x-2 py-3 px-4 rounded-xl font-semibold text-xs sm:text-sm transition-all duration-200 text-slate-600 hover:text-slate-900 hover:bg-white/60';
-            tabGokwik.className = inactiveTabClass;
-            tabFlipkart.className = inactiveTabClass;
-
-            if (source === 'gokwik') {
-                tabGokwik.className = 'tab-btn flex items-center justify-center space-x-2 py-3 px-4 rounded-xl font-semibold text-xs sm:text-sm transition-all duration-200 shadow-sm bg-white text-indigo-700';
-                uploadBtn.className = 'px-5 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs font-semibold shadow-md flex items-center transition';
-                progressBar.className = 'h-full bg-indigo-600 rounded-full transition-all duration-300';
-                dropZoneIcon.className = 'w-14 h-14 mx-auto mb-3 rounded-2xl bg-white border border-slate-200 shadow-sm flex items-center justify-center text-indigo-600 transition';
-                fileTargetLabel.className = 'font-medium text-indigo-600';
-            } else if (source === 'flipkart') {
-                tabFlipkart.className = 'tab-btn flex items-center justify-center space-x-2 py-3 px-4 rounded-xl font-semibold text-xs sm:text-sm transition-all duration-200 shadow-sm bg-white text-blue-700';
-                uploadBtn.className = 'px-5 py-2.5 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-xs font-semibold shadow-md flex items-center transition';
-                progressBar.className = 'h-full bg-blue-600 rounded-full transition-all duration-300';
-                dropZoneIcon.className = 'w-14 h-14 mx-auto mb-3 rounded-2xl bg-white border border-slate-200 shadow-sm flex items-center justify-center text-blue-600 transition';
-                fileTargetLabel.className = 'font-medium text-blue-600';
+            for (const [key, tabEl] of Object.entries(tabs)) {
+                tabEl.className = key === source
+                    ? `${BASE_TAB_CLASS} ${meta.tabActiveClasses}`
+                    : INACTIVE_TAB_CLASS;
             }
 
-            window.history.pushState({ source: source }, '', '/' + source);
+            dropZone.className = `${BASE_DROP_ZONE_CLASS} ${meta.dropZoneHover}`;
+            dropZoneIcon.className = `w-14 h-14 mx-auto mb-3 rounded-2xl bg-white border border-slate-200 shadow-sm flex items-center justify-center transition ${meta.textAccent}`;
+            previewIcon.className = `w-10 h-10 rounded-lg flex items-center justify-center border flex-shrink-0 ${meta.previewIconClasses}`;
+            uploadBtn.className = `${BASE_UPLOAD_BTN_CLASS} ${meta.btnBg}`;
+            progressBar.className = `h-full rounded-full transition-all duration-300 ${meta.barBg}`;
+
+            if (pushHistory) {
+                window.history.pushState({ source }, '', '/' + source);
+            }
         }
 
-        switchSource(currentSource);
+        switchSource(currentSource, false);
+        window.history.replaceState({ source: currentSource }, '', window.location.pathname === '/' ? '/' : '/' + currentSource);
 
-        dropZone.onclick = () => fileInput.click();
-        dropZone.ondragover = (e) => { 
-            e.preventDefault(); 
-            const color = currentSource === 'flipkart' ? 'blue' : 'indigo';
-            dropZone.classList.add(`border-${color}-500`, `bg-${color}-50/40`); 
+        window.addEventListener('popstate', (e) => {
+            const pathSource = window.location.pathname.replace('/', '').toLowerCase();
+            const target = (e.state && e.state.source) || (SOURCE_META[pathSource] ? pathSource : 'gokwik');
+            switchSource(target, false);
+        });
+
+        dropZone.onclick = () => {
+            if (!isUploading) fileInput.click();
         };
-        dropZone.ondragleave = () => {
-            dropZone.classList.remove('border-indigo-500', 'bg-indigo-50/40', 'border-blue-500', 'bg-blue-50/40');
+        dropZone.ondragover = (e) => {
+            e.preventDefault();
+            if (isUploading) return;
+            dropZone.classList.add(...SOURCE_META[currentSource].dragActive);
         };
+        dropZone.ondragleave = clearDragHighlight;
         dropZone.ondrop = (e) => {
             e.preventDefault();
-            dropZone.classList.remove('border-indigo-500', 'bg-indigo-50/40', 'border-blue-500', 'bg-blue-50/40');
-            if (e.dataTransfer.files.length) handleFiles(Array.from(e.dataTransfer.files));
+            clearDragHighlight();
+            if (!isUploading && e.dataTransfer.files.length) {
+                handleFiles(Array.from(e.dataTransfer.files));
+            }
         };
 
         fileInput.onchange = () => {
-            if (fileInput.files.length) handleFiles(Array.from(fileInput.files));
+            if (!isUploading && fileInput.files.length) {
+                handleFiles(Array.from(fileInput.files));
+            }
         };
 
         function handleFiles(filesList) {
-            const allowedExts = ['.csv', '.xlsx', '.xls'];
+            const allowedExts = ['.csv', '.xlsx', '.xls', '.xlsb'];
             const valid = [];
             const invalid = [];
 
             for (const f of filesList) {
-                const ext = '.' + f.name.split('.').pop().toLowerCase();
+                const dotIdx = f.name.lastIndexOf('.');
+                const ext = dotIdx !== -1 ? f.name.slice(dotIdx).toLowerCase() : '';
                 if (allowedExts.includes(ext)) {
                     valid.push(f);
                 } else {
@@ -273,45 +329,76 @@
                 }
             }
 
-            if (invalid.length > 0 && valid.length === 0) {
-                showAlert(`Unsupported file format(s): ${invalid.join(', ')}. Please select .csv or .xlsx files.`, false);
+            if (valid.length === 0) {
+                showAlert(`Unsupported file format(s): ${invalid.join(', ')}. Please select .csv, .xlsx, .xls, or .xlsb files.`, false);
                 return;
             }
 
             selectedFiles = valid;
             const totalBytes = selectedFiles.reduce((acc, f) => acc + f.size, 0);
             const totalMb = (totalBytes / (1024 * 1024)).toFixed(2);
+            const displayNames = selectedFiles.map(f => f.name).join(', ');
 
             if (selectedFiles.length === 1) {
                 fileName.textContent = selectedFiles[0].name;
                 fileSize.textContent = `${totalMb} MB`;
             } else {
-                fileName.textContent = `${selectedFiles.length} files selected: ${selectedFiles.map(f => f.name).join(', ')}`;
+                fileName.textContent = `${selectedFiles.length} files selected: ${displayNames}`;
                 fileSize.textContent = `${totalMb} MB total`;
             }
+            fileName.title = displayNames;
 
             fileTargetLabel.textContent = `Target: ${SOURCE_META[currentSource].name}`;
             filePreviewCard.classList.remove('hidden');
             progressWrapper.classList.add('hidden');
-            alertBox.classList.add('hidden');
+            setProgress(0, '');
+
+            if (invalid.length > 0) {
+                showAlert(`Skipped unsupported file(s): ${invalid.join(', ')}`, false);
+            } else {
+                alertBox.classList.add('hidden');
+            }
         }
 
         cancelBtn.onclick = () => {
+            if (isUploading) return;
             selectedFiles = [];
             fileInput.value = '';
             filePreviewCard.classList.add('hidden');
+            alertBox.classList.add('hidden');
         };
 
-        uploadBtn.onclick = async () => {
-            if (!selectedFiles || selectedFiles.length === 0) return;
+        function setUploadingState(uploading) {
+            isUploading = uploading;
+            uploadBtn.disabled = uploading;
+            cancelBtn.disabled = uploading;
+            tabs.gokwik.disabled = uploading;
+            tabs.flipkart.disabled = uploading;
+            tabs.shopify.disabled = uploading;
+            dropZone.classList.toggle('opacity-60', uploading);
+            dropZone.classList.toggle('pointer-events-none', uploading);
 
-            uploadBtn.disabled = true;
-            cancelBtn.disabled = true;
-            progressWrapper.classList.remove('hidden');
-            alertBox.classList.add('hidden');
+            if (uploading) {
+                uploadBtnIcon.className = 'w-3.5 h-3.5 mr-1.5 flex-shrink-0 animate-spin';
+                uploadBtnIcon.innerHTML = SPINNER_ICON_MARKUP;
+                uploadBtnText.textContent = 'Uploading...';
+            } else {
+                uploadBtnIcon.className = 'w-3.5 h-3.5 mr-1.5 flex-shrink-0';
+                uploadBtnIcon.innerHTML = UPLOAD_ICON_PATH;
+                uploadBtnText.textContent = SOURCE_META[currentSource].btnText;
+            }
+        }
+
+        uploadBtn.onclick = () => {
+            if (isUploading || !selectedFiles || selectedFiles.length === 0) return;
 
             const sourceMeta = SOURCE_META[currentSource];
-            setProgress(35, `Uploading ${selectedFiles.length} file(s) to ${sourceMeta.name} warehouse storage...`);
+            const fileLabel = selectedFiles.length === 1 ? '1 file' : `${selectedFiles.length} files`;
+
+            setUploadingState(true);
+            progressWrapper.classList.remove('hidden');
+            alertBox.classList.add('hidden');
+            setProgress(0, `Uploading ${fileLabel} to ${sourceMeta.name} storage...`);
 
             const formData = new FormData();
             for (const f of selectedFiles) {
@@ -319,28 +406,47 @@
             }
             formData.append('source', currentSource);
 
-            try {
-                const res = await fetch(`/upload/${currentSource}`, { 
-                    method: 'POST', 
-                    body: formData 
-                });
-                const data = await res.json();
+            const xhr = new XMLHttpRequest();
+            xhr.open('POST', `/upload/${currentSource}`, true);
 
-                if (data.success) {
+            xhr.upload.onprogress = (e) => {
+                if (!e.lengthComputable) return;
+                if (e.loaded >= e.total) {
+                    setProgress(99, `Saving ${fileLabel} to ${sourceMeta.name} storage...`);
+                } else {
+                    const pct = Math.min(99, Math.round((e.loaded / e.total) * 100));
+                    setProgress(pct, `Uploading ${fileLabel} to ${sourceMeta.name} storage...`);
+                }
+            };
+
+            xhr.onload = () => {
+                let data = null;
+                try {
+                    data = JSON.parse(xhr.responseText);
+                } catch (_) {
+                    data = null;
+                }
+
+                if (xhr.status >= 200 && xhr.status < 300 && data && data.success) {
                     setProgress(100, 'Upload Completed!');
                     showAlert(data.message, true);
                     filePreviewCard.classList.add('hidden');
                     fileInput.value = '';
                     selectedFiles = [];
                 } else {
-                    showAlert(data.message || 'Upload failed.', false);
+                    progressWrapper.classList.add('hidden');
+                    showAlert((data && data.message) || `Upload failed (HTTP ${xhr.status}).`, false);
                 }
-            } catch (err) {
+                setUploadingState(false);
+            };
+
+            xhr.onerror = () => {
+                progressWrapper.classList.add('hidden');
                 showAlert('Network error or warehouse server unavailable.', false);
-            } finally {
-                uploadBtn.disabled = false;
-                cancelBtn.disabled = false;
-            }
+                setUploadingState(false);
+            };
+
+            xhr.send(formData);
         };
 
         function setProgress(pct, text) {
@@ -357,7 +463,7 @@
                             ? '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />' 
                             : '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />'}
                     </svg>
-                    <span id="alert-msg-text" class="break-all leading-relaxed"></span>
+                    <span id="alert-msg-text" class="min-w-0 flex-1 break-words [overflow-wrap:anywhere] leading-relaxed"></span>
                 </div>
             `;
             document.getElementById('alert-msg-text').textContent = msg;

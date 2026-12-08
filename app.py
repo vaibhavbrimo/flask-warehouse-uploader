@@ -41,7 +41,7 @@ UPLOAD_FOLDER = resolve_upload_folder()
 WAREHOUSE_DATA_DIR = UPLOAD_FOLDER
 os.makedirs(WAREHOUSE_DATA_DIR, exist_ok=True)
 
-ALLOWED_EXTENSIONS = {'.csv', '.xlsx', '.xls'}
+ALLOWED_EXTENSIONS = {'.csv', '.xlsx', '.xls', '.xlsb'}
 
 SOURCES_CONFIG = {
     'gokwik': {
@@ -55,6 +55,12 @@ SOURCES_CONFIG = {
         'prefix': 'flipkart',
         'subfolder': 'flipkart_reports',
         'dag_id': 'etl_flipkart_csv_to_bronze'
+    },
+    'shopify': {
+        'name': 'Shopify Sales Master',
+        'prefix': 'shopify',
+        'subfolder': 'shopify_reports',
+        'dag_id': 'etl_shopify_to_bronze'
     }
 }
 
@@ -75,6 +81,11 @@ def gokwik_view():
 @app.route('/flipkart')
 def flipkart_view():
     return render_template('index.html', initial_source='flipkart')
+
+
+@app.route('/shopify')
+def shopify_view():
+    return render_template('index.html', initial_source='shopify')
 
 
 @app.route('/upload', methods=['POST'])
