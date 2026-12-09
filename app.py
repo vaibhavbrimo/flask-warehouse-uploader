@@ -7,7 +7,7 @@ from werkzeug.utils import secure_filename
 load_dotenv()
 
 app = Flask(__name__)
-app.config['MAX_CONTENT_LENGTH'] = 500 * 1024 * 1024
+app.config['MAX_CONTENT_LENGTH'] = 1024 * 1024 * 1024
 
 def resolve_upload_folder() -> str:
     base_dir = os.path.dirname(os.path.abspath(__file__))
@@ -61,6 +61,12 @@ SOURCES_CONFIG = {
         'prefix': 'shopify',
         'subfolder': 'shopify_reports',
         'dag_id': 'etl_shopify_to_bronze'
+    },
+    'sales_master_wo_d2c': {
+        'name': 'Sales Master (Wo D2C)',
+        'prefix': 'sales_master_wo_d2c',
+        'subfolder': 'sales_master_wo_d2c_reports',
+        'dag_id': 'etl_wo_d2c_to_bronze'
     }
 }
 
@@ -86,6 +92,12 @@ def flipkart_view():
 @app.route('/shopify')
 def shopify_view():
     return render_template('index.html', initial_source='shopify')
+
+
+@app.route('/sales_master_wo_d2c')
+@app.route('/sales-master-wo-d2c')
+def sales_master_wo_d2c_view():
+    return render_template('index.html', initial_source='sales_master_wo_d2c')
 
 
 @app.route('/upload', methods=['POST'])
