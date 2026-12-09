@@ -38,10 +38,10 @@
 
         <div class="mb-6">
             <label class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">Select Ingestion Channel</label>
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 p-1.5 bg-slate-200/80 rounded-2xl">
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 p-1.5 bg-slate-200/80 rounded-2xl">
 
                 <button type="button" id="tab-gokwik" onclick="switchSource('gokwik')" 
-                    class="tab-btn flex items-center justify-center space-x-2 py-3 px-4 rounded-xl font-semibold text-xs sm:text-sm transition-all duration-200 shadow-sm bg-white text-indigo-700">
+                    class="tab-btn flex items-center justify-center space-x-2 py-3 px-3 rounded-xl font-semibold text-xs sm:text-sm transition-all duration-200 shadow-sm bg-white text-indigo-700">
                     <svg class="w-4 h-4 sm:w-5 sm:h-5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
                     </svg>
@@ -49,7 +49,7 @@
                 </button>
 
                 <button type="button" id="tab-flipkart" onclick="switchSource('flipkart')" 
-                    class="tab-btn flex items-center justify-center space-x-2 py-3 px-4 rounded-xl font-semibold text-xs sm:text-sm transition-all duration-200 text-slate-600 hover:text-slate-900 hover:bg-white/60">
+                    class="tab-btn flex items-center justify-center space-x-2 py-3 px-3 rounded-xl font-semibold text-xs sm:text-sm transition-all duration-200 text-slate-600 hover:text-slate-900 hover:bg-white/60">
                     <svg class="w-4 h-4 sm:w-5 sm:h-5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
                     </svg>
@@ -57,11 +57,19 @@
                 </button>
 
                 <button type="button" id="tab-shopify" onclick="switchSource('shopify')" 
-                    class="tab-btn flex items-center justify-center space-x-2 py-3 px-4 rounded-xl font-semibold text-xs sm:text-sm transition-all duration-200 text-slate-600 hover:text-slate-900 hover:bg-white/60">
+                    class="tab-btn flex items-center justify-center space-x-2 py-3 px-3 rounded-xl font-semibold text-xs sm:text-sm transition-all duration-200 text-slate-600 hover:text-slate-900 hover:bg-white/60">
                     <svg class="w-4 h-4 sm:w-5 sm:h-5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
                     </svg>
-                    <span>Shopify</span>
+                    <span>Shopify (D2C)</span>
+                </button>
+
+                <button type="button" id="tab-sales_master_wo_d2c" onclick="switchSource('sales_master_wo_d2c')" 
+                    class="tab-btn flex items-center justify-center space-x-2 py-3 px-3 rounded-xl font-semibold text-xs sm:text-sm transition-all duration-200 text-slate-600 hover:text-slate-900 hover:bg-white/60">
+                    <svg class="w-4 h-4 sm:w-5 sm:h-5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                    </svg>
+                    <span>Sales Master (Wo D2C)</span>
                 </button>
             </div>
         </div>
@@ -134,7 +142,7 @@
     </main>
 
     <footer class="py-6 text-center text-xs text-slate-400 border-t border-slate-200 mt-auto">
-        OrderRecon Hub &bull; Multi-Channel Warehouse Ingestion Portal (Gokwik, Flipkart &amp; Shopify)
+        OrderRecon Hub &bull; Multi-Channel Warehouse Ingestion Portal (Gokwik, Flipkart, Shopify &amp; Ind AS Sales Master Wo D2C)
     </footer>
 
     <script>
@@ -184,7 +192,7 @@
                 badgeClasses: 'bg-emerald-50 text-emerald-700 border-emerald-200',
                 btnText: 'Upload to Shopify Warehouse',
                 dropText: 'Drop Shopify Sales Master (.xlsb / .xlsx) here, or ',
-                hintText: 'Supports Shopify Multi-Sheet Sales Master (.xlsb & .xlsx up to 500MB)',
+                hintText: 'Supports Shopify Multi-Sheet Sales Master (.xlsb & .xlsx up to 1GB)',
                 tabActiveClasses: 'shadow-sm bg-white text-emerald-700',
                 btnBg: 'bg-emerald-600 hover:bg-emerald-700',
                 barBg: 'bg-emerald-600',
@@ -192,6 +200,23 @@
                 dropZoneHover: 'hover:border-emerald-500 hover:bg-emerald-50/30',
                 dragActive: ['border-emerald-500', 'bg-emerald-50/40'],
                 previewIconClasses: 'bg-emerald-50 text-emerald-600 border-emerald-100'
+            },
+            sales_master_wo_d2c: {
+                name: 'Sales Master (Wo D2C)',
+                title: 'Upload Ind AS Sales Master (Wo D2C)',
+                desc: 'Upload multi-tab Ind AS Sales Master Wo D2C (.xlsb / .xlsx) — ingests Amazon, Flipkart, Fk_MoreLess, Other than D2C, Marketing/Custom/Replacement & Retail tab-wise.',
+                badge: 'Ind AS Wo D2C Channel',
+                badgeClasses: 'bg-amber-50 text-amber-700 border-amber-200',
+                btnText: 'Upload Wo D2C Sales Master',
+                dropText: 'Drop Ind AS Sales Master Wo D2C (.xlsb / .xlsx) here, or ',
+                hintText: 'Supports Multi-Tab Sales Master Wo D2C (.xlsb & .xlsx up to 1GB) with tab-wise _sheet_name tracking',
+                tabActiveClasses: 'shadow-sm bg-white text-amber-700',
+                btnBg: 'bg-amber-600 hover:bg-amber-700',
+                barBg: 'bg-amber-600',
+                textAccent: 'text-amber-600',
+                dropZoneHover: 'hover:border-amber-500 hover:bg-amber-50/30',
+                dragActive: ['border-amber-500', 'bg-amber-50/40'],
+                previewIconClasses: 'bg-amber-50 text-amber-600 border-amber-100'
             }
         };
 
@@ -230,14 +255,15 @@
         const tabs = {
             gokwik: document.getElementById('tab-gokwik'),
             flipkart: document.getElementById('tab-flipkart'),
-            shopify: document.getElementById('tab-shopify')
+            shopify: document.getElementById('tab-shopify'),
+            sales_master_wo_d2c: document.getElementById('tab-sales_master_wo_d2c')
         };
 
         let selectedFiles = [];
         let isUploading = false;
 
         function clearDragHighlight() {
-            dropZone.classList.remove('border-indigo-500', 'bg-indigo-50/40', 'border-blue-500', 'bg-blue-50/40', 'border-emerald-500', 'bg-emerald-50/40');
+            dropZone.classList.remove('border-indigo-500', 'bg-indigo-50/40', 'border-blue-500', 'bg-blue-50/40', 'border-emerald-500', 'bg-emerald-50/40', 'border-amber-500', 'bg-amber-50/40');
         }
 
         function switchSource(source, pushHistory = true) {
@@ -375,6 +401,7 @@
             tabs.gokwik.disabled = uploading;
             tabs.flipkart.disabled = uploading;
             tabs.shopify.disabled = uploading;
+            tabs.sales_master_wo_d2c.disabled = uploading;
             dropZone.classList.toggle('opacity-60', uploading);
             dropZone.classList.toggle('pointer-events-none', uploading);
 
